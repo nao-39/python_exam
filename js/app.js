@@ -5,12 +5,12 @@ const standardQuestions = [
       "Pythonのプログラムや対話型インタープリタに関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "Pythonはインデントによってブロック（処理のまとまり）を表す。",
       "Pythonでは文の終わりに必ずセミコロン ; を書く必要がある。",
+      "Pythonはインデントによってブロック（処理のまとまり）を表す。",
       "対話型インタープリタでは、計算式を入力しても結果は一切表示されない。",
       "Pythonでは # から行末まではコードとして実行される。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "Pythonはインデント（字下げ）の深さでブロック構造を表します。# 以降はコメントとして無視されます。",
   },
@@ -20,12 +20,12 @@ const standardQuestions = [
       "コマンドラインからPythonを実行する際の説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "対話型インタープリタを終了するには、exit() 関数や Ctrl+D / Ctrl+Z を使うことができる。",
       "コマンドライン引数は sys.argv に格納され、sys.argv[0] には常に最初の引数が入る。",
       "Pythonスクリプトの拡張子は必ず .py3 にしなければならない。",
+      "対話型インタープリタを終了するには、exit() 関数や Ctrl+D / Ctrl+Z を使うことができる。",
       "-c オプションを使うと、文字列ではなく画像ファイルを実行できる。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "対話型インタープリタは exit() や EOF（Unix系なら Ctrl+D、Windowsなら Ctrl+Z + Enter）で終了できます。sys.argv[0] はスクリプト名（または空文字など）です。",
   },
@@ -33,8 +33,8 @@ const standardQuestions = [
     chapter: "3章 気楽な入門編",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 's = "Python"\nprint(s[0], s[-1], len(s))',
-    options: ["P n 6", "y o 5", "P t 6", '"Python" n 6'],
-    answer: 0,
+    options: ["y o 5", '"Python" n 6', "P t 6", "P n 6"],
+    answer: 3,
     explanation:
       "インデックス 0 は先頭の 'P'、インデックス -1 は末尾の 'n'、len(s) は文字数 6 を返します。",
   },
@@ -42,8 +42,8 @@ const standardQuestions = [
     chapter: "3章 気楽な入門編",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 'text = "abcdef"\nprint(text[1:4])',
-    options: ["bcd", "bcde", "abc", "def"],
-    answer: 0,
+    options: ["bcde", "bcd", "def", "abc"],
+    answer: 1,
     explanation:
       "スライス [1:4] はインデックス 1（'b'）から 4（'e'）の直前（インデックス 3）までを取り出すため 'bcd' になります。",
   },
@@ -51,8 +51,8 @@ const standardQuestions = [
     chapter: "3章 気楽な入門編",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "print(7 // 2, 7 % 2, 2 ** 3)",
-    options: ["3 1 8", "3.5 1 6", "3 0 8", "4 1 8"],
-    answer: 0,
+    options: ["3.5 1 6", "4 1 8", "3 1 8", "3 0 8"],
+    answer: 2,
     explanation:
       "7 // 2 は切り捨て除算で 3、7 % 2 は剰余で 1、2 ** 3 は累乗（2の3乗）で 8 です。",
   },
@@ -62,12 +62,12 @@ const standardQuestions = [
       "文字列（str）に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "文字列は変更不能（イミュータブル）であり、s[0] = 'x' のように直接書き換えることはできない。",
       "文字列は「+」で連結できるが、「*」による繰り返しはできない。",
-      "文字列のインデックス参照で範囲外を指定すると、常に None が返る。",
       "シングルクォーテーション ' とダブルクォーテーション \" はまったく別の型を作る。",
+      "文字列は変更不能（イミュータブル）であり、s[0] = 'x' のように直接書き換えることはできない。",
+      "文字列のインデックス参照で範囲外を指定すると、常に None が返る。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "文字列はイミュータブルなシーケンス型です。要素の変更を試みると TypeError になり、範囲外インデックス参照では IndexError になります。",
   },
@@ -75,8 +75,8 @@ const standardQuestions = [
     chapter: "3章 気楽な入門編",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 'name = "Ada"\nscore = 95\nprint(f"{name}:{score}")',
-    options: ["Ada:95", "{name}:{score}", "Ada 95", '"Ada:95"'],
-    answer: 0,
+    options: ["Ada 95", "Ada:95", "{name}:{score}", '"Ada:95"'],
+    answer: 1,
     explanation:
       'f文字列（f"..."）では波括弧 {} 内の式が評価されて文字列に埋め込まれるため、Ada:95 が出力されます。',
   },
@@ -84,8 +84,8 @@ const standardQuestions = [
     chapter: "3章 気楽な入門編",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "x = 10\nprint(x > 5 and x < 10)",
-    options: ["False", "True", "10", "Error"],
-    answer: 0,
+    options: ["Error", "False", "True", "10"],
+    answer: 1,
     explanation:
       "x > 5 は True ですが、x < 10 は 10 < 10 で False になるため、and の結果は False です。",
   },
@@ -93,8 +93,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 'score = 75\nif score >= 80:\n    print("A")\nelif score >= 70:\n    print("B")\nelse:\n    print("C")',
-    options: ["B", "A", "C", "B と C"],
-    answer: 0,
+    options: ["C", "B と C", "B", "A"],
+    answer: 2,
     explanation:
       "score >= 80 は False、次の elif score >= 70 は True となるため、B が出力されて分岐を抜けます。",
   },
@@ -102,8 +102,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
-    options: ["10", "15", "6", "9"],
-    answer: 0,
+    options: ["15", "9", "10", "6"],
+    answer: 2,
     explanation:
       "range(1, 5) は 1, 2, 3, 4 を生成します。1 + 2 + 3 + 4 = 10 になります。",
   },
@@ -115,8 +115,8 @@ const standardQuestions = [
     options: [
       "break は最も内側のループを終了し、continue はその周の残りの処理をスキップして次の反復へ進む。",
       "break は次の反復へ進み、continue はループ全体を終了する。",
-      "continue を実行すると、その後のコードはすべて実行されずにプログラムが終了する。",
       "break は while ループでのみ使え、for ループでは使えない。",
+      "continue を実行すると、その後のコードはすべて実行されずにプログラムが終了する。",
     ],
     answer: 0,
     explanation:
@@ -126,8 +126,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 'def greet(name, prefix="Hello"):\n    return f"{prefix}, {name}!"\n\nprint(greet("Ken"))',
-    options: ["Hello, Ken!", "Ken, Hello!", "Hello!", "TypeError が発生する"],
-    answer: 0,
+    options: ["Ken, Hello!", "Hello!", "TypeError が発生する", "Hello, Ken!"],
+    answer: 3,
     explanation:
       'prefix を省略した場合はデフォルト値 "Hello" が使われるため、Hello, Ken! が返ります。',
   },
@@ -137,12 +137,12 @@ const standardQuestions = [
       "関数の引数に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "関数呼び出しでは、位置引数の後にキーワード引数を指定することができる。",
       "関数呼び出しでは、キーワード引数の後に必ず位置引数を指定しなければならない。",
-      "return 文を省略した関数は、実行するとエラーになる。",
       "関数内で定義された変数は、常にプログラム全体から参照できる。",
+      "return 文を省略した関数は、実行するとエラーになる。",
+      "関数呼び出しでは、位置引数の後にキーワード引数を指定することができる。",
     ],
-    answer: 0,
+    answer: 3,
     explanation:
       "呼び出し時は位置引数のあとにキーワード引数を置けます。また、return がない関数は None を返し、関数内の変数は原則ローカルスコープです。",
   },
@@ -150,8 +150,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "def add(a, b):\n    return a + b\n\nresult = add(b=3, a=2)\nprint(result)",
-    options: ["5", "6", "23", "TypeError が発生する"],
-    answer: 0,
+    options: ["TypeError が発生する", "23", "6", "5"],
+    answer: 3,
     explanation:
       "キーワード引数で順序を入れ替えて指定しても、仮引数名に対応して a=2, b=3 と渡されるため 2 + 3 = 5 になります。",
   },
@@ -161,12 +161,12 @@ const standardQuestions = [
       "range(3, 10, 2) が生成する数値の並びとして正しいものを1つ選んでください。",
     code: "print(list(range(3, 10, 2)))",
     options: [
-      "[3, 5, 7, 9]",
-      "[3, 5, 7, 9, 11]",
       "[3, 4, 5, 6, 7, 8, 9]",
+      "[3, 5, 7, 9]",
       "[5, 7, 9]",
+      "[3, 5, 7, 9, 11]",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "開始 3、終了 10 未満、ステップ 2 なので 3, 5, 7, 9 になります。",
   },
@@ -174,8 +174,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "double = lambda n: n * 2\nprint(double(6))",
-    options: ["12", "8", "66", "<lambda>"],
-    answer: 0,
+    options: ["66", "<lambda>", "12", "8"],
+    answer: 2,
     explanation:
       "lambda n: n * 2 は引数を 2 倍する無名関数を作成します。6 を渡すと 12 が返ります。",
   },
@@ -183,8 +183,8 @@ const standardQuestions = [
     chapter: "4章 制御構造ツール",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "def countdown(n):\n    while n > 0:\n        n -= 1\n    return n\n\nprint(countdown(3))",
-    options: ["0", "3", "1", "-1"],
-    answer: 0,
+    options: ["-1", "3", "0", "1"],
+    answer: 2,
     explanation:
       "n が 3→2→1→0 と減少し、n == 0 でループ条件 n > 0 が False になるため 0 が返ります。",
   },
@@ -194,12 +194,12 @@ const standardQuestions = [
       "リストの append() と extend() の違いとして、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "append(x) は x を1つの要素として末尾に追加し、extend(it) は反復可能オブジェクトの各要素を末尾に追加する。",
-      "append(x) は先頭に追加し、extend(it) は末尾に追加する。",
       "append(x) は新しいリストを返し、extend(it) は元のリストを削除する。",
+      "append(x) は x を1つの要素として末尾に追加し、extend(it) は反復可能オブジェクトの各要素を末尾に追加する。",
       "どちらも引数の要素を1つずつ展開して追加する。",
+      "append(x) は先頭に追加し、extend(it) は末尾に追加する。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "例えば [1].append([2, 3]) は [1, [2, 3]] になりますが、[1].extend([2, 3]) は [1, 2, 3] になります。",
   },
@@ -207,8 +207,8 @@ const standardQuestions = [
     chapter: "5章 データ構造",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "nums = [10, 20, 30]\nlast = nums.pop()\nprint(last, nums)",
-    options: ["30 [10, 20]", "10 [20, 30]", "30 [10, 20, 30]", "None [10, 20]"],
-    answer: 0,
+    options: ["30 [10, 20, 30]", "10 [20, 30]", "30 [10, 20]", "None [10, 20]"],
+    answer: 2,
     explanation:
       "pop() は引数なしの場合、末尾の要素を削除してその値を返します。",
   },
@@ -217,8 +217,8 @@ const standardQuestions = [
     question:
       "リスト内包表記 [x * 2 for x in range(4) if x % 2 == 0] の結果として正しいものを1つ選んでください。",
     code: null,
-    options: ["[0, 4]", "[0, 2, 4, 6]", "[2, 6]", "[0, 4, 8]"],
-    answer: 0,
+    options: ["[0, 2, 4, 6]", "[0, 4]", "[0, 4, 8]", "[2, 6]"],
+    answer: 1,
     explanation:
       "0〜3 のうち偶数は 0 と 2 です。それぞれ 2 倍すると [0, 4] になります。",
   },
@@ -228,9 +228,9 @@ const standardQuestions = [
     code: null,
     options: [
       "タプルは一度作成すると要素の追加や変更・削除ができない不変（イミュータブル）なシーケンスである。",
+      "タプルは辞書（dict）のキーとして利用できない。",
       '要素が1つのタプルを作るには、("a") のように丸括弧だけで書けばよい。',
       "タプルはインデックスによる要素アクセスができない。",
-      "タプルは辞書（dict）のキーとして利用できない。",
     ],
     answer: 0,
     explanation:
@@ -242,12 +242,12 @@ const standardQuestions = [
       "集合（set）に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "集合は重複する要素を持たず、空の集合を作るには set() を使用する。",
-      "空の集合を作るには {} を使用する。",
-      "集合は要素の重複を常に許可する。",
       "集合にはインデックス番号（s[0]）を指定して要素を取り出せる。",
+      "集合は要素の重複を常に許可する。",
+      "空の集合を作るには {} を使用する。",
+      "集合は重複する要素を持たず、空の集合を作るには set() を使用する。",
     ],
-    answer: 0,
+    answer: 3,
     explanation:
       "集合は重複を排除します。{} は空の辞書を作る構文なので、空の集合は set() で作成します。",
   },
@@ -255,8 +255,8 @@ const standardQuestions = [
     chapter: "5章 データ構造",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: 'user = {"name": "Miku", "level": 5}\nprint(user.get("age", 0))',
-    options: ["0", "None", "KeyError が発生する", '"age"'],
-    answer: 0,
+    options: ['"age"', "KeyError が発生する", "0", "None"],
+    answer: 2,
     explanation:
       "dict.get(key, default) はキーが存在しない場合、KeyError を起こさずに第2引数のデフォルト値（ここでは 0）を返します。",
   },
@@ -265,8 +265,8 @@ const standardQuestions = [
     question:
       "ループでシーケンスを回すときにインデックスと要素を同時に得る組み込み関数として正しいものを1つ選んでください。",
     code: null,
-    options: ["enumerate()", "zip()", "sorted()", "reversed()"],
-    answer: 0,
+    options: ["sorted()", "enumerate()", "zip()", "reversed()"],
+    answer: 1,
     explanation:
       "enumerate(iterable, start=0) は (インデックス, 要素) のペアを順に生成します。",
   },
@@ -276,12 +276,12 @@ const standardQuestions = [
       "モジュールをインポートする書き方として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "import math と書くと、math.sqrt(16) のようにモジュール名を付けて関数を呼び出せる。",
-      "from math import sqrt と書くと、sqrt(16) のように関数名だけで呼び出せる。",
       "import できないモジュールは存在しない。",
       "モジュール内の変数はインポートしても参照できない。",
+      "import math と書くと、math.sqrt(16) のようにモジュール名を付けて関数を呼び出せる。",
+      "import sqrt from math と書くと、sqrt(16) のように関数名だけで呼び出せる。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "import math はモジュール名前空間経由で参照し、from math import sqrt は現在の名前空間に sqrt を直接導入します。",
   },
@@ -290,8 +290,8 @@ const standardQuestions = [
     question:
       "モジュールをスクリプトとして直接実行したときの __name__ の値として正しいものを1つ選んでください。",
     code: null,
-    options: ['"__main__"', '"__module__"', "ファイル名そのもの", "None"],
-    answer: 0,
+    options: ["ファイル名そのもの", '"__module__"', "None", '"__main__"'],
+    answer: 3,
     explanation:
       '直接実行されたスクリプトの __name__ は "__main__" になります。他からインポートされた場合はモジュール名になります。',
   },
@@ -301,12 +301,12 @@ const standardQuestions = [
       "ファイル操作に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      'with open("sample.txt", "r", encoding="utf-8") as f: を使うと、ブロックを抜けたときに自動でファイルが閉じられる。',
-      'open() のモード "w" は、ファイルがすでに存在していても内容を消さずに末尾へ追記する。',
       "文字化けを防ぐため、テキストファイルを扱うときは encoding を指定するのが一般的である。",
+      'open() のモード "w" は、ファイルがすでに存在していても内容を消さずに末尾へ追記する。',
       "ファイルを開いたあとは close() を呼ばなくても必ず即座にディスクへ書き込まれる。",
+      'with open("sample.txt", "r", encoding="utf-8") as f: を使うと、ブロックを抜けたときに自動でファイルが閉じられる。',
     ],
-    answer: 0,
+    answer: 3,
     explanation:
       'with 文を使うと例外発生時も含めてブロック終了時に自動でクローズされます。"w" は新規作成または上書き（既存内容消去）です。',
   },
@@ -315,8 +315,8 @@ const standardQuestions = [
     question:
       '文字列 "abc" を int("abc") で整数に変換しようとしたときに発生する例外として正しいものを1つ選んでください。',
     code: null,
-    options: ["ValueError", "TypeError", "ZeroDivisionError", "KeyError"],
-    answer: 0,
+    options: ["TypeError", "ZeroDivisionError", "ValueError", "KeyError"],
+    answer: 2,
     explanation:
       "型自体は str で妥当ですが、値が整数として解釈できないため ValueError が発生します。",
   },
@@ -326,9 +326,9 @@ const standardQuestions = [
     code: 'try:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print("zero")\nfinally:\n    print("done")',
     options: [
       "zero のあとに done",
-      "done のみ",
-      "zero のみ",
       "ZeroDivisionError がそのまま表示される",
+      "zero のみ",
+      "done のみ",
     ],
     answer: 0,
     explanation:
@@ -340,12 +340,12 @@ const standardQuestions = [
       "try...except 文に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "except 節は try ブロック内で例外が発生したときに実行される。",
-      "try ブロックで例外が発生しなかった場合でも、すべての except 節が必ず実行される。",
       "finally ブロックは例外が発生したときだけ実行される。",
+      "except 節は try ブロック内で例外が発生したときに実行される。",
       "raise 文は例外を捕まえるための構文である。",
+      "try ブロックで例外が発生しなかった場合でも、すべての except 節が必ず実行される。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "except は例外捕捉、finally は例外の有無にかかわらず実行、raise は例外を意図的に送出する構文です。",
   },
@@ -354,8 +354,8 @@ const standardQuestions = [
     question:
       "存在しない辞書のキーにアクセスしたときに発生する例外として正しいものを1つ選んでください。",
     code: 'd = {"a": 1}\nprint(d["b"])',
-    options: ["KeyError", "IndexError", "NameError", "AttributeError"],
-    answer: 0,
+    options: ["IndexError", "NameError", "AttributeError", "KeyError"],
+    answer: 3,
     explanation:
       "辞書に存在しないキーを [] で参照すると KeyError が発生します。",
   },
@@ -365,12 +365,12 @@ const standardQuestions = [
       "クラスとインスタンスに関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "クラスは設計図のようなもので、そこから実体として生成されるのがインスタンスである。",
-      "__init__ メソッドはインスタンス生成時に自動で呼ばれる初期化メソッドである。",
       "インスタンスメソッドの第1引数には、慣例的に self が使われる。",
+      "__init__ メソッドはインスタンス生成時に自動で呼ばれる初期化メソッドである。",
+      "クラスは設計図のようなもので、そこから実体として生成されるのがインスタンスである。",
       "クラスを定義するには class キーワードを使う。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "class で定義したクラスからインスタンスを生成すると __init__ が呼ばれ、インスタンス自身を表す第1引数 self が渡されます。",
   },
@@ -378,8 +378,8 @@ const standardQuestions = [
     chapter: "9章 クラス",
     question: "次のコードの出力として正しいものを1つ選んでください。",
     code: "class Item:\n    def __init__(self, price):\n        self.price = price\n\nitem = Item(500)\nprint(item.price)",
-    options: ["500", "Item", "self.price", "AttributeError が発生する"],
-    answer: 0,
+    options: ["Item", "self.price", "500", "AttributeError が発生する"],
+    answer: 2,
     explanation:
       "Item(500) でインスタンスが作られ、__init__ により item.price に 500 が設定されます。",
   },
@@ -389,12 +389,12 @@ const standardQuestions = [
       "math モジュールの関数・定数に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "math.sqrt(9) は 3.0 を返し、math.pi は円周率を表す。",
       'math.sqrt(9) は常に文字列 "3" を返す。',
-      "math.floor(3.9) は切り上げして 4 になる。",
       "math モジュールは外部から pip install しないと使えない。",
+      "math.sqrt(9) は 3.0 を返し、math.pi は円周率を表す。",
+      "math.floor(3.9) は切り上げして 4 になる。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "math は標準ライブラリで、math.sqrt() は平方根（浮動小数点数）、math.pi は円周率を提供します。math.floor() は床関数（切り下げ）です。",
   },
@@ -404,12 +404,12 @@ const standardQuestions = [
       "os モジュールや sys モジュールに関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "os モジュールはOS依存の機能やファイル・ディレクトリ操作、sys モジュールはインタープリタ周辺の変数や機能を提供する。",
       "sys モジュールは数学の三角関数を計算するためのモジュールである。",
-      "os.getcwd() は現在の作業ディレクトリを文字列で返す。",
       "sys.version は実行中の Python バージョン情報を提供する。",
+      "os.getcwd() は現在の作業ディレクトリを文字列で返す。",
+      "os モジュールはOS依存の機能やファイル・ディレクトリ操作、sys モジュールはインタープリタ周辺の変数や機能を提供する。",
     ],
-    answer: 0,
+    answer: 3,
     explanation:
       "os はOS・ファイルシステム周り、sys はPythonランタイム（sys.argv, sys.path, sys.version, sys.exit など）を扱います。",
   },
@@ -419,12 +419,12 @@ const standardQuestions = [
       "random モジュールに関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "random.choice(seq) は空でないシーケンスから要素を1つランダムに選ぶ。",
       "random.randint(1, 6) は 1 以上 6 未満の整数を返す。",
+      "random.choice(seq) は空でないシーケンスから要素を1つランダムに選ぶ。",
       "random モジュールは暗号鍵生成専用のセキュリティモジュールである。",
       "random.seed() を指定すると乱数列の再現性がなくなる。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "random.choice() は要素を1つ選びます。random.randint(a, b) は a と b を両端に含む整数（a <= n <= b）を返します。",
   },
@@ -435,9 +435,9 @@ const standardQuestions = [
     code: null,
     options: [
       "datetime.date や datetime.datetime を使って日付や日時を扱い、datetime.timedelta で時間差を表せる。",
-      "datetime モジュールでは日付の足し算や引き算は一切できない。",
       "strftime() は文字列を日付に変換するメソッドである。",
       "datetime.date(2026, 12, 16) は 2026年12月16日の日付オブジェクトを作る。",
+      "datetime モジュールでは日付の足し算や引き算は一切できない。",
     ],
     answer: 0,
     explanation:
@@ -449,12 +449,12 @@ const standardQuestions = [
       "collections や decimal に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "collections.deque は両端からの追加・取り出しが効率的なキュー/スタック向けコンテナである。",
-      "decimal.Decimal は十進数の正確な表現・演算を扱うために利用できる。",
       "collections.Counter は要素の出現回数を数えるのに便利である。",
+      "collections.deque は両端からの追加・取り出しが効率的なキュー/スタック向けコンテナである。",
       'Decimal("0.1") + Decimal("0.2") は Decimal(\'0.3\') になる。',
+      "decimal.Decimal は十進数の正確な表現・演算を扱うために利用できる。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "deque は両端操作に優れ、Counter はカウント用、Decimal は十進演算の誤差対策に役立ちます。",
   },
@@ -464,12 +464,12 @@ const standardQuestions = [
       "Pythonの仮想環境と pip に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "python -m venv .venv を実行すると、独立した仮想環境を作成できる。",
       "pip install パッケージ名 で外部パッケージをインストールできる。",
       "requirements.txt はプロジェクトが利用するパッケージ一覧を記録するのによく使われる。",
+      "python -m venv .venv を実行すると、独立した仮想環境を作成できる。",
       "仮想環境を使うと、すべてのプロジェクトが必ず同じバージョンのパッケージを共有する。",
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "venv はプロジェクトごとに独立した環境を作るための標準モジュールです。",
   },
@@ -479,12 +479,12 @@ const standardQuestions = [
       "対話型インタープリタのプロンプトや入力に関する説明として、最も適切なものを1つ選んでください。",
     code: null,
     options: [
-      "通常の入力待ちプロンプトは >>> で、複数行ブロックの継続行には ... が表示される。",
       "対話型インタープリタでは複数行の if 文や for 文は入力できない。",
-      "対話型インタープリタでは直前の評価結果を保持する組み込み変数 _ は存在しない。",
+      "通常の入力待ちプロンプトは >>> で、複数行ブロックの継続行には ... が表示される。",
       "対話型インタープリタではコマンド履歴をたどる機能は一切ない。",
+      "対話型インタープリタでは直前の評価結果を保持する組み込み変数 _ は存在しない。",
     ],
-    answer: 0,
+    answer: 1,
     explanation:
       "一次プロンプトは >>>、継続プロンプトは ... です。また、対話モードでは直前の非 None 式の評価結果が _ に保存されます。",
   },
