@@ -1047,12 +1047,14 @@ const hardQuestions = [
 
 const difficultyConfig = {
   standard: {
-    label: "難易度：標準（基礎〜標準・40問）",
+    label: "難易度：標準（基礎〜標準・40問ランダム）",
     questions: standardQuestions,
+    shuffle: true,
   },
   hard: {
-    label: "難易度：高難度（応用・境界・40問）",
+    label: "難易度：高難度（応用・境界・40問ランダム）",
     questions: hardQuestions,
+    shuffle: true,
   },
 };
 
@@ -1095,6 +1097,15 @@ let selectedOption = null;
 let isAnswered = false;
 let wrongAnswers = [];
 
+function shuffleArray(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function getSelectedDifficulty() {
   const checked = document.querySelector('input[name="difficulty"]:checked');
   return checked && difficultyConfig[checked.value]
@@ -1104,7 +1115,10 @@ function getSelectedDifficulty() {
 
 function startQuiz(difficultyKey) {
   currentDifficulty = difficultyKey;
-  activeQuizData = difficultyConfig[currentDifficulty].questions;
+  const config = difficultyConfig[currentDifficulty];
+  activeQuizData = config.shuffle
+    ? shuffleArray(config.questions)
+    : config.questions;
   currentIndex = 0;
   score = 0;
   selectedOption = null;
