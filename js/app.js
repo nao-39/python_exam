@@ -1044,7 +1044,6 @@ const hardQuestions = [
       "対話モードでは直前の非 None 評価結果が _ に保存されます（一次プロンプトは >>>、継続行は ... で、sys.ps1 / sys.ps2 で変更可能です）。",
   },
 ];
-
 const difficultyConfig = {
   standard: {
     label: "難易度：標準（基礎〜標準・40問ランダム）",
@@ -1057,6 +1056,8 @@ const difficultyConfig = {
     shuffle: true,
   },
 };
+
+const STORAGE_KEY = "python_mock_exam_session_v1";
 
 // DOM要素
 const startScreen = document.getElementById("start-screen");
@@ -1113,12 +1114,53 @@ function getSelectedDifficulty() {
     : "standard";
 }
 
+function setRadioDifficulty(difficultyKey) {
+  const radio = document.querySelector(
+    `input[name="difficulty"][value="${difficultyKey}"]`,
+  );
+  if (radio) {
+    radio.checked = true;
+  }
+}
+
+function getCurrentScreenName() {
+  if (!quizScreen.classList.contains("hidden")) return "quiz";
+  if (!resultScreen.classList.contains("hidden")) return "result";
+  return "start";
+}
+
+function saveState() {
+  try {
+    const payload = {
+      screen: getCurrentScreenName(),
+      currentDifficulty,
+      activeQuizData,
+      currentIndex,
+      score,
+      selectedOption,
+      isAnswered,
+      wrongAnswers,
+    };
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {
+    // ストレージ上限やプライベートモード制限時は無視して進行を継続
+  }
+}
+
+function clearState() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch (e) {
+    // 無視
+  }
+}
+
 function startQuiz(difficultyKey) {
   currentDifficulty = difficultyKey;
   const config = difficultyConfig[currentDifficulty];
   activeQuizData = config.shuffle
     ? shuffleArray(config.questions)
-    : config.questions;
+    : [...config.questions];
   currentIndex = 0;
   score = 0;
   selectedOption = null;
@@ -1130,12 +1172,12 @@ function startQuiz(difficultyKey) {
   quizScreen.classList.remove("hidden");
 
   renderQuestion();
+  saveState();
 }
 
 function renderQuestion() {
   const q = activeQuizData[currentIndex];
-  selectedOption = null;
-  isAnswered = false;
+  if (!q) return;
 
   const progressPercent = (currentIndex / activeQuizData.length) * 100;
   progressBar.style.width = `${progressPercent}%`;
@@ -1160,6 +1202,9 @@ function renderQuestion() {
     radio.type = "radio";
     radio.name = "quiz-option";
     radio.value = idx;
+    if (selectedOption === idx) {
+      radio.checked = true;
+    }
 
     const prefix = document.createElement("span");
     prefix.className = "option-label-prefix";
@@ -1178,14 +1223,43 @@ function renderQuestion() {
       selectedOption = idx;
       radio.checked = true;
       actionBtn.disabled = false;
+      saveState();
     });
 
     optionsContainer.appendChild(label);
   });
 
-  feedbackBox.className = "feedback";
-  actionBtn.textContent = "回答する";
-  actionBtn.disabled = true;
+  if (isAnswered) {
+    applyAnsweredVisuals(q);
+  } else {
+    feedbackBox.className = "feedback";
+    actionBtn.textContent = "回答する";
+    actionBtn.disabled = selectedOption === null;
+  }
+}
+
+function applyAnsweredVisuals(q) {
+  const isCorrect = selectedOption === q.answer;
+  const optionElements = optionsContainer.querySelectorAll(".option-item");
+  optionElements.forEach((el, idx) => {
+    el.classList.add("disabled");
+    el.querySelector("input").disabled = true;
+    if (idx === q.answer) {
+      el.classList.add("correct");
+    } else if (idx === selectedOption && !isCorrect) {
+      el.classList.add("wrong");
+    }
+  });
+
+  feedbackBox.className = `feedback show ${isCorrect ? "is-correct" : "is-wrong"}`;
+  feedbackTitle.textContent = isCorrect
+    ? "⭕ 正解！"
+    : `❌ 不正解（正解は ${labels[q.answer]}）`;
+  feedbackExplanation.textContent = q.explanation;
+
+  actionBtn.disabled = false;
+  actionBtn.textContent =
+    currentIndex === activeQuizData.length - 1 ? "結果を見る" : "次の問題へ";
 }
 
 function checkAnswer() {
@@ -1208,29 +1282,13 @@ function checkAnswer() {
     });
   }
 
-  const optionElements = optionsContainer.querySelectorAll(".option-item");
-  optionElements.forEach((el, idx) => {
-    el.classList.add("disabled");
-    el.querySelector("input").disabled = true;
-    if (idx === q.answer) {
-      el.classList.add("correct");
-    } else if (idx === selectedOption && !isCorrect) {
-      el.classList.add("wrong");
-    }
-  });
-
-  feedbackBox.className = `feedback show ${isCorrect ? "is-correct" : "is-wrong"}`;
-  feedbackTitle.textContent = isCorrect
-    ? "⭕ 正解！"
-    : `❌ 不正解（正解は ${labels[q.answer]}）`;
-  feedbackExplanation.textContent = q.explanation;
-
-  actionBtn.textContent =
-    currentIndex === activeQuizData.length - 1 ? "結果を見る" : "次の問題へ";
+  applyAnsweredVisuals(q);
+  saveState();
 }
 
 function showResult() {
   progressBar.style.width = "100%";
+  startScreen.classList.add("hidden");
   quizScreen.classList.add("hidden");
   resultScreen.classList.remove("hidden");
 
@@ -1264,6 +1322,47 @@ function showResult() {
   } else {
     reviewSection.classList.add("hidden");
   }
+
+  saveState();
+}
+
+function restoreState() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    const saved = JSON.parse(raw);
+    if (!saved || !difficultyConfig[saved.currentDifficulty]) return;
+    if (
+      !Array.isArray(saved.activeQuizData) ||
+      saved.activeQuizData.length === 0
+    )
+      return;
+
+    currentDifficulty = saved.currentDifficulty;
+    setRadioDifficulty(currentDifficulty);
+    activeQuizData = saved.activeQuizData;
+    currentIndex = Math.min(
+      Math.max(Number(saved.currentIndex) || 0, 0),
+      activeQuizData.length - 1,
+    );
+    score = Number(saved.score) || 0;
+    selectedOption =
+      typeof saved.selectedOption === "number" ? saved.selectedOption : null;
+    isAnswered = Boolean(saved.isAnswered);
+    wrongAnswers = Array.isArray(saved.wrongAnswers) ? saved.wrongAnswers : [];
+
+    if (saved.screen === "quiz") {
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    } else if (saved.screen === "result") {
+      showResult();
+    }
+  } catch (e) {
+    clearState();
+  }
 }
 
 function escapeHtml(str) {
@@ -1284,7 +1383,10 @@ actionBtn.addEventListener("click", () => {
     checkAnswer();
   } else if (currentIndex < activeQuizData.length - 1) {
     currentIndex++;
+    selectedOption = null;
+    isAnswered = false;
     renderQuestion();
+    saveState();
   } else {
     showResult();
   }
@@ -1295,7 +1397,10 @@ restartBtn.addEventListener("click", () => {
 });
 
 backToStartBtn.addEventListener("click", () => {
+  clearState();
   resultScreen.classList.add("hidden");
   quizScreen.classList.add("hidden");
   startScreen.classList.remove("hidden");
 });
+
+restoreState();
